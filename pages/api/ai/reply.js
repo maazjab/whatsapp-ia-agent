@@ -18,6 +18,7 @@ export default async function handler(req, res) {
     });
 
 
+
     const reply = completion.choices[0].message.content;
 
     console.log("Réponse IA:", reply);
