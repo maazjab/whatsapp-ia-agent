@@ -7,7 +7,12 @@ export default async function handler(req, res) {
     const token = req.query["hub.verify_token"];
     const challenge = req.query["hub.challenge"];
 
-    if (mode && token && mode === "subscribe" && token === process.env.VERIFY_TOKEN) {
+    if (
+      mode &&
+      token &&
+      mode === "subscribe" &&
+      token === process.env.VERIFY_TOKEN
+    ) {
       return res.status(200).send(challenge);
     } else {
       return res.sendStatus(403);
@@ -26,10 +31,16 @@ export default async function handler(req, res) {
         const text = message.text.body;
 
         // Appel à l’IA interne
-        const aiResponse = await axios.post(`${process.env.NEXT_PUBLIC_BASE_URL}/api/ai/reply`, {
-          message: text,
-          sender: from,
-        });
+        const aiResponse = await axios.post(
+          `${process.env.NEXT_PUBLIC_BASE_URL}/api/ai/reply`,
+          {
+            message: text,
+            sender: from,
+          }
+        );
+
+        console.log("Message reçu:", message.text.body);
+        console.log("Expéditeur:", message.from);
 
         // Envoi de la réponse à l’utilisateur WhatsApp
         await axios.post(

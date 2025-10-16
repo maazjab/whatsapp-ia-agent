@@ -9,12 +9,18 @@ export default async function handler(req, res) {
     const completion = await client.chat.completions.create({
       model: "gpt-4o-mini",
       messages: [
-        { role: "system", content: "Tu es un agent WhatsApp serviable et professionnel." },
+        {
+          role: "system",
+          content: "Tu es un agent WhatsApp serviable et professionnel.",
+        },
         { role: "user", content: message },
       ],
     });
 
     const reply = completion.choices[0].message.content;
+
+    console.log("Réponse IA:", aiResponse.data.reply);
+
     return res.status(200).json({ reply });
   } catch (error) {
     console.error(error);
