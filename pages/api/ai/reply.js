@@ -19,7 +19,7 @@ export default async function handler(req, res) {
 
     const reply = completion.choices[0].message.content;
 
-    console.log("Réponse IA:", aiResponse.data.reply);
+    console.log("Réponse IA:", reply);
 
     return res.status(200).json({ reply });
   } catch (error) {
